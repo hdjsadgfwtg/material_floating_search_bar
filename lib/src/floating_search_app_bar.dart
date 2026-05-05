@@ -359,6 +359,19 @@ class FloatingSearchAppBarState extends ImplicitlyAnimatedWidgetState<
   void open() => isOpen = true;
   void close() => isOpen = false;
 
+  void openWithoutFocus() {
+    if (isOpen) return;
+    () async {
+      await controller.forward();
+    }();
+    if (widget.alwaysOpened) {
+      _isOpen = true;
+      return;
+    }
+    _isOpen = true;
+    widget.onFocusChanged?.call(isOpen);
+  }
+
   void focus() {
     _wasUnfocusedOnScroll = false;
     _input.requestFocus();
@@ -632,7 +645,7 @@ class FloatingSearchAppBarState extends ImplicitlyAnimatedWidgetState<
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).appBarTheme.toolbarTextStyle ??
-                Theme.of(context).textTheme.headline6 ??
+                Theme.of(context).textTheme.titleLarge ??
                 const TextStyle(),
             child: input,
           );
@@ -642,9 +655,9 @@ class FloatingSearchAppBarState extends ImplicitlyAnimatedWidgetState<
         final textTheme = theme.textTheme;
 
         final textStyle = hasQuery
-            ? style.queryStyle ?? textTheme.subtitle1
+            ? style.queryStyle ?? textTheme.titleMedium
             : style.hintStyle ??
-                textTheme.subtitle1?.copyWith(color: theme.hintColor);
+                textTheme.titleMedium?.copyWith(color: theme.hintColor);
 
         input = Text(
           hasQuery ? query : widget.hint ?? '',

@@ -903,6 +903,9 @@ class FloatingSearchBarController {
   /// Opens/Expands the [FloatingSearchBar].
   void open() => _appBarState?.open();
 
+  /// Opens/Expands the [FloatingSearchBar] without requesting focus.
+  void openWithoutFocus() => _appBarState?.openWithoutFocus();
+
   /// Closes/Collapses the [FloatingSearchBar].
   void close() => _appBarState?.close();
 
